@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Квест у Scratch — конспект</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Philosopher:wght@400;700&display=swap">
+<style>
+:root{--tx:#f4efe6;--mu:#c3b9d6;--gold:#ffc94d;--ac:#7cf0c8;--gl:rgba(255,255,255,.14);--ln:rgba(255,255,255,.28);--hd:"Philosopher","Palatino Linotype",Georgia,serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;color:var(--tx);font:17px/1.6 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(50% 40% at 12% 8%,rgba(255,150,40,.45),transparent),radial-gradient(45% 40% at 92% 12%,rgba(255,150,40,.35),transparent),radial-gradient(60% 50% at 80% 95%,rgba(80,110,255,.4),transparent),linear-gradient(160deg,#171229,#2a1c40 55%,#0f1d30) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 46px),repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 2px,transparent 2px 92px)}
+.w{position:relative;max-width:880px;margin:0 auto;padding:16px 14px 40px}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--ln);box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);border-radius:26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;margin-bottom:12px}
+h1{font:700 1.55rem var(--hd);margin:0;color:var(--gold);text-shadow:0 0 14px rgba(255,201,77,.5)}
+.xp{font:800 1.1rem "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;text-align:right}
+.bar{height:12px;border-radius:12px;background:rgba(0,0,0,.35);margin-top:6px;overflow:hidden;min-width:150px}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff8a3d);transition:width .4s}
+.map{display:flex;gap:0;overflow-x:auto;padding:14px 16px;margin-bottom:12px;scrollbar-width:none}
+.map button{flex:none;position:relative;width:64px;background:none;border:0;color:var(--mu);cursor:pointer;font:inherit;font-size:.7rem;padding:0 2px}
+.map button::before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:3px;background:rgba(255,255,255,.2);border-radius:3px}
+.map button:first-child::before{display:none}
+.map i{position:relative;display:grid;place-items:center;width:44px;height:44px;margin:0 auto 3px;border-radius:50%;font-style:normal;font-size:1.3rem;background:rgba(255,255,255,.14);border:1px solid var(--ln);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.map .on i{background:var(--gold);box-shadow:0 0 0 4px rgba(255,201,77,.3),0 0 22px rgba(255,201,77,.7)}
+.map .on{color:#fff}
+.map .ok i{border-color:var(--ac);box-shadow:0 0 12px rgba(124,240,200,.6)}
+.map .ok::before{background:var(--ac)}
+.card{padding:22px 24px}
+.sp{display:inline-block;font:700 1rem var(--hd);color:#1b1430;background:var(--ac);border-radius:20px;padding:2px 12px}
+h2{font:700 1.7rem/1.2 var(--hd);margin:8px 0 12px}
+.goal{border-left:4px solid var(--gold);padding:8px 14px;background:rgba(255,201,77,.12);border-radius:0 14px 14px 0;margin-bottom:14px}
+h3{font:700 1.2rem var(--hd);color:var(--ac);margin:18px 0 6px}
+.t{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:12px;cursor:pointer}
+.t:hover{background:rgba(255,255,255,.08)}
+.t input{margin-top:6px;width:18px;height:18px;accent-color:#ffc94d;flex:none}
+.t.d span{opacity:.55;text-decoration:line-through}
+.cap{font-size:.9rem;color:var(--mu);margin:14px 0 4px;font-weight:600}
+.code{background:rgba(10,8,25,.5);border:1px solid var(--ln);border-radius:16px;padding:12px;overflow-x:auto}
+.b{display:block;width:max-content;color:#fff;font-weight:600;font-size:.93rem;padding:4px 12px;border-radius:6px;margin:2px 0;white-space:nowrap;box-shadow:inset 0 -2px rgba(0,0,0,.2)}
+.b i{font-style:normal;background:#fff;color:#222;border-radius:12px;padding:0 8px;margin:0 2px}
+.e{background:#e0a400}.m{background:#4c97ff}.l{background:#9966ff}.s{background:#cf63cf}.c{background:#ee9a10}.te{background:#3a9cc6}.o{background:#3fa03f}.v{background:#ff8c1a}.h{background:#ff661a}
+.x{background:none;box-shadow:none;color:var(--mu);font-style:italic}.cd{display:inline-block;padding:2px 20px;margin:0 3px;color:#fff;clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,13px 100%,0 50%)}.sn{background:#5cb1d6}.op{background:#59c059}.ls{background:#ff661a}.b i.dd{background:rgba(0,0,0,.22);color:#fff}.b i.rp{background:#ff8c1a;color:#fff}
+.sw{display:inline-block;width:18px;height:18px;border-radius:4px;border:2px solid #fff;vertical-align:-4px;margin:0 3px;text-decoration:none}
+.tip{margin-top:16px;padding:10px 14px;border-radius:14px;background:rgba(124,240,200,.14);border:1px solid rgba(124,240,200,.35)}
+.nv{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.nv button{font:700 1rem var(--hd);color:#1b1430;background:linear-gradient(#ffd96e,#ffb02e);border:0;border-radius:16px;padding:11px 20px;cursor:pointer;box-shadow:0 6px 0 #b9741a,0 10px 20px rgba(0,0,0,.4)}
+.nv button:active{transform:translateY(4px);box-shadow:0 2px 0 #b9741a}
+.nv button.g{background:var(--gl);color:var(--tx);box-shadow:none;border:1px solid var(--ln)}
+.nv button[hidden]{visibility:hidden;display:block}
+a.big{display:inline-block;background:var(--ac);color:#1b1430;padding:8px 14px;border-radius:12px;text-decoration:none;font-weight:700;word-break:break-all;margin-top:4px}
+</style></head><body><div class="w">
+<div class="top glass"><h1>🗝️ Квест у Scratch</h1><div class="xp"><span id="xp"></span><div class="bar"><b id="pb"></b></div></div></div>
+<div class="map glass" id="map"></div>
+<div class="card glass" id="card"></div>
+</div>
+<script>
+const LINK='https://scratch.mit.edu/projects/1447614948';
+const U=`e|коли 🏁 натиснуто`;
+const arrows=(inner)=>[['вгору','y',2],['вниз','y',-2],['праворуч','x',2],['ліворуч','x',-2]].map(([k,a,n])=>`  c|якщо <клавішу [стрілка ${k}] натиснуто?> то\n    m|змінити ${a} на [${n}]`+(inner?`\n    c|якщо <торкається кольору [#b2b2b2]?> то\n      m|змінити ${a} на [${-n}]`:'')).join('\n');
+const L=[
+{t:'Ремікс і знайомство',s:'Підготовка',g:'Зробити свою копію проєкту й зрозуміти, де що знаходиться на екрані.',
+st:[`Відкрий проєкт: <a class="big" href="${LINK}" target="_blank" rel="noopener">${LINK}</a>`,
+`Натисни кнопку <b>«Зробити ремікс»</b> (Remix). Якщо такої кнопки немає, спочатку увійди у свій акаунт Scratch.`,
+`Відкриється редактор. Тепер це <b>твоя копія</b>. Дай їй назву, наприклад «Квест — Твоє ім’я».`,
+`Подивись на екран. Праворуч угорі — <b>сцена</b>, під нею — <b>список спрайтів</b> (герої та предмети). Ліворуч — вкладка <b>«Код»</b> з палітрою блоків, а посередині — порожнє поле, куди ти складатимеш код.`,
+`Усі картинки й звуки вже готові. Тобі треба лише написати код.`,
+`Натисни зелений прапорець 🏁 над сценою. Нічого не станеться, адже коду ще немає. Це нормально!`],
+n:`<b>Як працювати з блоками:</b> клацни на спрайт у списку → перетягни блок із палітри в поле посередині → підсунь його під попередній, поки він не «клацне». Зайвий блок перетягни назад у палітру.<br><b>Мова:</b> блоки в конспекті названі українською. Якщо в тебе англійська, натисни значок глобуса ліворуч угорі й вибери «Українська».`},
+{t:'Герой ходить',s:'player',g:'Герой рухається стрілками. Сцена має координати: <b>x</b> — вліво й вправо (від −240 до 240), <b>y</b> — вниз і вгору (від −180 до 180).',
+st:[`Клацни на спрайт <b>player</b> у списку спрайтів.`,
+`Склади скрипт, як на малюнку. Де шукати блоки: <b>«Події»</b> — «коли 🏁 натиснуто»; <b>«Рух»</b> — «перемістити в x: y:» і «змінити x на» / «змінити y на»; <b>«Керування»</b> — «завжди» та «якщо … то»; <b>«Датчики»</b> — «клавішу … натиснуто?».`,
+`Клавішу обирають у випадному списку всередині блока «клавішу … натиснуто?». На малюнку є <b>всі чотири</b> стрілки — склади кожну.`,
+`Правило: <b>додатне</b> число — вгору або вправо, <b>від’ємне</b> — вниз або вліво.`],
+sc:[{c:'Спрайт player',b:`${U}\nm|перемістити в x: [-200] y: [0]\nc|завжди\n${arrows(false)}`}],
+n:`✅ Перевір: після 🏁 герой з’являється ліворуч посередині й ходить усіма чотирма стрілками. Крізь стіни він поки що проходить — це виправимо далі.`},
+{t:'Стіни',s:'player',g:'Герой не проходить крізь стіни. Стіни на сцені <b>світло-сірі</b>. Якщо герой торкнувся сірого, він має одразу зробити крок назад.',
+st:[`У кожен із чотирьох «якщо» додай ще один «якщо» <b>під блоком руху</b>. На малюнку показано всі чотири.`,
+`Візьми блок «торкається кольору … ?» (<b>«Датчики»</b>). Клацни на кольоровий квадратик у блоці — з’явиться піпетка. Клацни піпеткою на <b>сірій стіні</b> на сцені. У блоці має з’явитися такий самий сірий квадратик, як на малюнку. Колір треба брати саме піпеткою зі стіни: «на око» не підійде, бо Scratch порівнює колір точно.`,
+`Крок назад — це те саме число з протилежним знаком: рухались на +2 — відскочили на −2.`],
+sc:[{c:'Спрайт player (весь скрипт)',b:`${U}\nm|перемістити в x: [-200] y: [0]\nc|завжди\n${arrows(true)}`}],
+n:`✅ Перевір: герой не проходить крізь сірі стіни. У кімнаті 1 є стіна посередині — обійди її зверху або знизу.`},
+{t:'Номер кімнати',s:'Змінна room',g:'Гра має «пам’ятати», в якій кімнаті ми зараз. Для цього створимо змінну <b>room</b> (англійською «кімната»).',
+st:[`Відкрий <b>«Змінні»</b> → «Створити змінну». Назва: <b>room</b>, параметр «Для всіх спрайтів» → ОК.`,
+`Постав галочку біля room — число з’явиться на сцені.`,
+`У скрипті <b>player</b> одразу під «коли 🏁 натиснуто» додай два блоки: «надати room значення 1» (<b>«Змінні»</b>) і «змінити тло на room1» (<b>«Вигляд»</b>, тло обери зі списку).`,
+`Навіщо: гра завжди починається з кімнати 1, навіть якщо минулого разу ти закінчив(ла) в кімнаті 3.`],
+sc:[{c:'Спрайт player (початок скрипту)',b:`${U}\nv|надати [room] значення [1]\nl|змінити тло на [room1]\nm|перемістити в x: [-200] y: [0]\nx|…далі блок «завжди» без змін…`}],
+n:`✅ Перевір: на сцені видно room = 1.`},
+{t:'Двері між кімнатами',s:'player',g:'Кімнати з’єднують кольорові смужки на краях сцени. <b>Помаранчева</b> (справа) веде вперед, <b>жовта</b> (зліва) — назад.',
+st:[`У кімнаті 1 є лише помаранчева смужка, у кімнаті 3 — лише жовта, у кімнаті 2 — обидві.`,
+`У скрипті <b>player</b> у блок «завжди» додай ще два «якщо» — під усіма чотирма попередніми. Блок «змінити тло на» — у <b>«Вигляд»</b>, у списку обери «наступне тло» або «попереднє тло».`,
+`Колір, як і в кроці 2, беремо піпеткою зі сцени, щоб квадратик у блоці був такий самий, як на малюнку. Помаранчеву смужку видно одразу. Щоб побачити жовту, клацни на <b>Сцену</b> (кнопка праворуч унизу), відкрий вкладку <b>«Тло»</b> й клацни на тло <b>room2</b>. Візьми жовтий піпеткою, поверни тло <b>room1</b>, потім знову клацни на спрайт <b>player</b> і відкрий вкладку «Код».`,
+`У кожному «якщо» три блоки: змінити тло, перемістити героя, змінити room.`],
+sc:[{c:'Спрайт player (додай у «завжди», під попередніми «якщо»)',b:`c|якщо <торкається кольору [#fff955]?> то\n  l|змінити тло на [попереднє тло]\n  m|перемістити в x: [200] y: [0]\n  v|змінити [room] на [-1]\nc|якщо <торкається кольору [#f09841]?> то\n  l|змінити тло на [наступне тло]\n  m|перемістити в x: [-200] y: [0]\n  v|змінити [room] на [1]`}],
+n:`✅ Перевір: герой проходить із кімнати 1 у 2, потім у 3 і може повернутися назад; число room змінюється. Поки що person і sign1 видно в усіх кімнатах — це виправимо на кроці 5.`},
+{t:'Кожен предмет у своїй кімнаті',s:'Багато спрайтів',g:'Вороги, ключ і скриня мають бути лише у своїй кімнаті. Тому кожен спрайт питає: «Яка зараз кімната? Моя — показуюсь, ні — ховаюсь».',
+st:[`Склади скрипт нижче для спрайта <b>enemy</b> (його кімната — 3). Блок «=» — у <b>«Оператори»</b>: перетягни в ліве поле змінну <b>room</b> (з «Змінні»), у праве впиши число. «якщо … то … інакше» — у <b>«Керування»</b>.`,
+`Скопіюй скрипт на інші спрайти: перетягни його на спрайт у списку під сценою. Потім у кожного зміни число.`,
+`Кімнати: <b>1</b> — person, sign1, coin. <b>2</b> — sign2, enemy2, coin2. <b>3</b> — sign3, enemy, key, door-blue, chest.`],
+sc:[{c:'Спрайт enemy (для інших — те саме, лише число)',b:`${U}\nc|завжди\n  c|якщо <[room] = [3]> то\n    l|показати\n  c|інакше\n    l|сховати`}],
+n:`✅ Перевір: у кожній кімнаті видно лише потрібні спрайти. Герой (player) цього скрипта не має.`},
+{t:'Таблички й порадник',s:'sign1, sign2, sign3, person',g:'Коли герой підходить, табличка щось каже, а коли відходить — мовчить.',
+st:[`Склади скрипт для <b>sign1</b>. «говорити» — у <b>«Вигляд»</b>, «торкається … ?» — у <b>«Датчики»</b> (у списку обери player).`,
+`Для <b>sign2</b>, <b>sign3</b> і <b>person</b> скрипт такий самий: скопіюй його і зміни лише текст.`,
+`Тексти: <b>sign1</b> — «Привіт! Ти можеш дістатися до скарбу». <b>sign2</b> — «Обережно! Ворожий патруль». <b>sign3</b> — «Тобі потрібен ключ». <b>person</b> — «Ти можеш проходити через двері».`,
+`В останньому «говорити» поле залишається <b>порожнім</b>: це означає «замовкнути».`],
+sc:[{c:'Спрайт sign1',b:`${U}\nc|завжди\n  c|якщо <торкається [player]?> то\n    l|говорити [Привіт! Ти можеш дістатися до скарбу]\n  c|інакше\n    l|говорити []`}],
+n:`✅ Перевір: біля кожної таблички з’являється підказка, а коли відійти — зникає.`},
+{t:'Монети',s:'Сцена, coin, coin2',g:'Змінна <b>монети</b> рахує зібране. Коли героя торкається монета, число зростає, а монета зникає.',
+st:[`<b>«Змінні»</b> → «Створити змінну» → назва <b>монети</b> → «Для всіх спрайтів». Постав біля неї галочку.`,
+`Клацни на <b>Сцену</b> (кнопка праворуч унизу, поруч зі списком спрайтів) і склади для неї скрипт: на старті монет 0.`,
+`Клацни на спрайт <b>coin</b> і склади скрипт монети. «чекати поки» й «зупинити» — у <b>«Керування»</b>; у «зупинити» обери «інші скрипти цього спрайту». Навіщо це: так вимикається скрипт із кроку 5, і монета не з’явиться знову.`,
+`Скопіюй скрипт на <b>coin2</b> (перетягни його на цей спрайт у списку).`,
+`Бонус: після «змінити монети» додай «відтворити звук Fairydust» (<b>«Звук»</b>).`],
+sc:[{c:'Сцена',b:`${U}\nv|надати [монети] значення [0]`},{c:'Спрайти coin і coin2',b:`${U}\nc|чекати поки <торкається [player]?>\nv|змінити [монети] на [1]\nc|зупинити [інші скрипти цього спрайту]\nl|сховати`}],
+n:`✅ Перевір: після кожної монети число збільшується на 1, а монета зникає. Після нового 🏁 монет знову 0.`},
+{t:'Вороги',s:'enemy, enemy2',g:'Ворог <b>enemy</b> ходить угору й униз, а дотик до будь-якого ворога закінчує гру.',
+st:[`Спрайт <b>enemy</b>: склади скрипт руху. Спершу ворог ставиться в початкову точку, потім завжди: 20 разів угору по 2 кроки, 20 разів униз. «повторити» — у <b>«Керування»</b>.`,
+`Додай ворогові другий скрипт — «програш»: щойно він торкнувся героя, усе зупиняється.`,
+`Скопіюй скрипт «програш» на <b>enemy2</b>. Цей ворог стоїть на місці, тож скрипта руху в нього немає.`,
+`Сховані спрайти нічого не торкаються, тому ворог небезпечний лише у своїй кімнаті.`],
+sc:[{c:'enemy — рух',b:`${U}\nm|перемістити в x: [-4] y: [-148]\nc|завжди\n  c|повторити [20]\n    m|змінити y на [2]\n  c|повторити [20]\n    m|змінити y на [-2]`},{c:'enemy і enemy2 — програш',b:`${U}\nc|завжди\n  c|якщо <торкається [player]?> то\n    c|зупинити [все]`}],
+n:`✅ Перевір: торкнешся ворога — гра зупиняється; у кімнаті 3 ворог ходить угору-вниз.`},
+{t:'Ключ, рюкзак і двері',s:'Сцена, key, door-blue',g:'Ключ потрапляє в «рюкзак» — список <b>inventory</b>. Двері відчиняться, лише коли ключ у рюкзаку.',
+st:[`<b>«Змінні»</b> → «Створити список» → назва <b>inventory</b> → «Для всіх спрайтів».`,
+`На <b>Сцені</b> додай у її скрипт блок «вилучити все з inventory»: на старті рюкзак порожній.`,
+`Спрайт <b>key</b>: чекаємо дотику героя, додаємо 3 монети й кладемо в рюкзак слово <b>key</b> (впиши його в блок «додати … до …»).`,
+`Спрайт <b>door-blue</b>: чекаємо, поки в рюкзаку з’явиться key. Блок «inventory містить key?» — у <b>«Змінні»</b>. Пауза 1 секунда на початку дає Сцені час спорожнити рюкзак.`,
+`Двері — це перешкода: вони містять сірий колір, як стіни, тож повз них не пройти. Коли ключ у рюкзаку, двері зникають.`],
+sc:[{c:'Сцена (весь скрипт)',b:`${U}\nv|надати [монети] значення [0]\nh|вилучити все з [inventory]`},{c:'Спрайт key',b:`${U}\nc|чекати поки <торкається [player]?>\nv|змінити [монети] на [3]\nh|додати [key] до [inventory]\nc|зупинити [інші скрипти цього спрайту]\nl|сховати`},{c:'Спрайт door-blue',b:`${U}\nc|чекати [1] секунд\nc|чекати поки <[inventory] містить [key]?>\ns|відтворити звук [Laser1]\nc|зупинити [інші скрипти цього спрайту]\nl|сховати`}],
+n:`✅ Перевір: без ключа двері стоять, із ключем — зникають, а монет стає на 3 більше. Підказка: ключ лежить унизу, за проходом, де ходить ворог. Дочекайся потрібного моменту!`},
+{t:'Скриня й перемога',s:'chest',g:'Скриня — фінал: +5 монет, фанфари й кінець гри.',
+st:[`Спрайт <b>chest</b>: скрипт схожий на скрипт ключа.`,
+`Блок «відтворити звук Trumpet2 <b>до кінця</b>» (<b>«Звук»</b>) стоїть <b>перед</b> «зупинити все». Інакше гра зупиниться раніше, ніж пролунає фанфара.`],
+sc:[{c:'Спрайт chest',b:`${U}\nc|чекати поки <торкається [player]?>\nv|змінити [монети] на [5]\ns|відтворити звук [Trumpet2] до кінця\nc|зупинити [все]`}],
+n:`🎉 Пройди гру: кімната 1 — монета й помаранчева смужка; кімната 2 — монета й помаранчева смужка; кімната 3 — ключ, відчинені двері й скриня.`},
+{t:'Перевірка',s:'Фінал',g:'Перевір, що все працює, як задумано.',
+st:[`Пройди всю гру від початку до кінця. Монет має бути <b>10</b>: 1 + 1 + 3 + 5.`,
+`Якщо щось не працює, перевір: чи вибрано правильний спрайт; чи однаково написані назви <b>room</b>, <b>монети</b>, <b>inventory</b>; чи стоїть правильне число в «room = …»; чи колір у «торкається кольору» взято піпеткою зі сцени; чи правильний знак (+ чи −).`]}
+];
+const IC=['🗺️','🏃','🧱','🔢','🚪','👁️','🪧','🪙','👾','🗝️','🏆','🔍'];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const DD=new Set(['стрілка вгору','стрілка вниз','стрілка праворуч','стрілка ліворуч','player','room1','попереднє тло','наступне тло','Laser1','Trumpet2','Fairydust','все','інші скрипти цього спрайту','room','монети','inventory']);
+const VR=new Set(['room','монети','inventory']);
+const fmt=(raw,rep)=>esc(raw).replace(/\[(#[0-9a-f]{6})\]/g,'<u class="sw" style="background:$1"></u>').replace(/\[(.*?)\]/g,(_,t)=>rep&&VR.has(t)?`<i class="rp">${t}</i>`:DD.has(t)?`<i class="dd">${t} ▾</i>`:`<i>${t}</i>`);
+const hex=c=>{const k=/торкається|клавішу/.test(c)?'sn':/=/.test(c)?'op':'ls';return `<span class="cd ${k}">${fmt(c,k=='op')}</span>`};
+const blk=src=>'<div class="code">'+src.split('\n').map(r=>{const m=r.match(/^( *)(\w)\|(.*)$/);if(!m)return'';
+ const t=m[3].split(/(<.*?>)/).map(p=>/^<.*>$/.test(p)?hex(p.slice(1,-1)):fmt(p,false)).join('');
+ return `<div class="b ${m[2]}" style="margin-left:${m[1].length*9}px">${t}</div>`}).join('')+'</div>';
+let cur=0,done={};
+try{done=JSON.parse(localStorage.getItem('quest')||'{}')}catch(e){}
+const tot=L.reduce((a,l)=>a+l.st.length,0);
+const save=()=>{try{localStorage.setItem('quest',JSON.stringify(done))}catch(e){}};
+const cnt=i=>L[i].st.filter((_,k)=>done[i+'-'+k]).length;
+function go(i){cur=Math.max(0,Math.min(L.length-1,i));history.replaceState(null,'','#l'+cur);draw();scrollTo({top:0,behavior:'smooth'})}
+function stat(){
+ const n=Object.values(done).filter(Boolean).length;
+ $('xp').textContent='⭐ Рівні: '+L.filter((l,i)=>cnt(i)==L[i].st.length).length+' з '+L.length;$('pb').style.width=(n/tot*100)+'%';
+ document.querySelectorAll('#map button').forEach((b,i)=>b.classList.toggle('ok',cnt(i)==L[i].st.length));
+}
+function draw(){
+ const l=L[cur];
+ $('map').innerHTML=L.map((l,i)=>`<button class="${i==cur?'on':''} ${cnt(i)==l.st.length?'ok':''}" onclick="go(${i})"><i>${IC[i]}</i>${i}</button>`).join('');
+ $('card').innerHTML=`<span class="sp">Рівень ${cur} · ${l.s}</span><h2>${l.t}</h2>
+ <div class="goal">🎯 ${l.g}</div><h3>⚔️ Завдання</h3>
+ ${l.st.map((x,k)=>`<label class="t ${done[cur+'-'+k]?'d':''}"><input type="checkbox" data-k="${k}" ${done[cur+'-'+k]?'checked':''}><span>${x}</span></label>`).join('')}
+ ${(l.sc||[]).length?'<h3>🧩 Код</h3>':''}
+ ${(l.sc||[]).map(s=>`<div class="cap">${s.c}</div>${blk(s.b)}`).join('')}
+ ${l.n?`<div class="tip">${l.n}</div>`:''}
+ <div class="nv"><button class="g" ${cur?'':'hidden'} onclick="go(cur-1)">← Назад</button><button ${cur<L.length-1?'':'hidden'} onclick="go(cur+1)">Далі →</button></div>`;
+ document.querySelectorAll('#card input').forEach(c=>c.onchange=()=>{done[cur+'-'+c.dataset.k]=c.checked;save();c.closest('label').classList.toggle('d',c.checked);stat()});
+ stat();
+ const m=$('map'),a=m.querySelector('.on');if(a)m.scrollLeft=a.offsetLeft-m.clientWidth/2+a.offsetWidth/2;
+}
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+const h=location.hash.match(/^#l(\d+)$/);cur=h?Math.min(+h[1],L.length-1):0;draw();
+</script></body></html>
